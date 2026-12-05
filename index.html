@@ -81,6 +81,13 @@ main{padding:0 0 60px}
 .badge{padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c,#9B8ED4) 18%,#fff);color:var(--ink);font-weight:500;white-space:nowrap}
 select.st{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:14px}
 select.st.saving{opacity:.5}
+.acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.plan{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap}
+.plan::before{content:"";width:16px;height:16px;border-radius:5px;border:2px solid var(--line);background:#fff;flex:none}
+.plan[aria-pressed=true]{background:var(--rose);border-color:var(--acc);color:var(--accD)}
+.plan[aria-pressed=true]::before{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--acc)}
+.plan:disabled{opacity:.5}
+.item.planned{background:color-mix(in srgb,var(--rose) 35%,#fff)}
 details summary{cursor:pointer;color:var(--soft);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
 .empty{color:var(--soft);font-size:15px;padding:12px 0}
 footer{color:var(--soft);font-size:13px;text-align:center;padding:20px 0}
@@ -150,7 +157,7 @@ const STATUTS = ["à faire","en cours","en pause","terminé"];
 const SCOL = {"à faire":"#D9D4EA","en cours":"#D9839E","en pause":"#EDEAF5","terminé":"#8FC4A0"};
 const DEMO = {ok:true,demo:true,maj:"",taches:[
   {id:1,ligne:2,tache:"Tailler la haie",projet:"jardin",statut:"à faire",sousCategorie:"",notes:""},
-  {id:3,ligne:4,tache:"Tailler les figuiers",projet:"jardin",statut:"en cours",sousCategorie:"",notes:""},
+  {id:3,ligne:4,tache:"Tailler les figuiers",projet:"jardin",statut:"en cours",sousCategorie:"",notes:"",planifiee:true},
   {id:4,ligne:5,tache:"Évacuer les branchages",projet:"jardin",statut:"terminé",sousCategorie:"",notes:""},
   {id:30,ligne:31,tache:"Vider le placard du couloir",projet:"désencombrement maison",statut:"à faire",sousCategorie:"Couloir",notes:""},
   {id:16,ligne:17,tache:"Installer interrupteur",projet:"réno maison",statut:"à faire",sousCategorie:"SDB",notes:""},
@@ -213,7 +220,8 @@ function render(){
   const T = data.taches || [], I = data.idees || [];
   const q = queue().length;
   const aFaire = T.filter(t=>t.statut==="à faire").length;
-  $("sub").textContent = aFaire+" tâche"+(aFaire>1?"s":"")+" à faire · "+I.length+" idée"+(I.length>1?"s":"")+(q?" · "+q+" en attente d'envoi":"")+(data.maj?" · mis à jour à "+data.maj.slice(11,16):"");
+  const nbPlan = T.filter(t=>t.planifiee && t.statut!=="terminé").length;
+  $("sub").textContent = aFaire+" tâche"+(aFaire>1?"s":"")+" à faire · "+(nbPlan?nbPlan+" prévue"+(nbPlan>1?"s":"")+" cette semaine · ":"")+I.length+" idée"+(I.length>1?"s":"")+(q?" · "+q+" en attente d'envoi":"")+(data.maj?" · mis à jour à "+data.maj.slice(11,16):"");
 
   // Suggestions de sous-catégories
   const scs = [...new Set(T.concat(I).map(x=>x.sousCategorie).filter(Boolean))].sort();
@@ -255,9 +263,10 @@ function render(){
     const ligne = t => {
       const p = pInfo(t.projet);
       const opts = STATUTS.map(s=>`<option${s===t.statut?" selected":""}>${s}</option>`).join("");
-      return `<div class="card item${t.statut==="terminé"?" done":""}" style="--c:${p.c}">
+      const plan = t.statut!=="terminé" ? `<button type="button" class="plan" data-plan="${esc(t.ligne)}" aria-pressed="${!!t.planifiee}" title="Je prévois de la faire cette semaine : elle apparaît dans le tableau de bord central" ${data.demo?"disabled":""}>Cette semaine</button>` : "";
+      return `<div class="card item${t.statut==="terminé"?" done":""}${t.planifiee&&t.statut!=="terminé"?" planned":""}" style="--c:${p.c}">
         <div><div class="t">${esc(t.tache)}</div>${meta(t)}</div>
-        <select class="st" data-l="${esc(t.ligne)}" aria-label="Statut" ${data.demo?"disabled":""}>${opts}</select>
+        <div class="acts">${plan}<select class="st" data-l="${esc(t.ligne)}" aria-label="Statut" ${data.demo?"disabled":""}>${opts}</select></div>
         ${t.notes?`<div class="n">${esc(t.notes)}</div>`:""}</div>`;
     };
     const groupe = (s, titre) => { const L = vis.filter(t=>t.statut===s).sort(tri); return L.length ? `<div class="grp"><h3>${titre} (${L.length})</h3>${L.map(ligne).join("")}</div>` : ""; };
@@ -316,9 +325,21 @@ $("liste").addEventListener("change", async e=>{
   s.classList.add("saving");
   try {
     await post({action:"updateStatut", ligne, statut});
-    const t = data.taches.find(t=>Number(t.ligne)===ligne); if (t) t.statut = statut;
+    const t = data.taches.find(t=>Number(t.ligne)===ligne); if (t) { t.statut = statut; if (statut==="terminé") t.planifiee = false; }
     toast("Statut enregistré"); render();
   } catch(err){ s.classList.remove("saving"); toast("Erreur : statut non enregistré"); load(); }
+});
+
+// Case « Cette semaine » (colonne Planifiée du Sheet)
+$("liste").addEventListener("click", async e=>{
+  const b = e.target.closest("[data-plan]"); if (!b) return;
+  const ligne = Number(b.dataset.plan), planifiee = b.getAttribute("aria-pressed") !== "true";
+  b.disabled = true;
+  try {
+    await post({action:"planifier", ligne, planifiee});
+    const t = data.taches.find(t=>Number(t.ligne)===ligne); if (t) t.planifiee = planifiee;
+    toast(planifiee ? "Prévue cette semaine" : "Retirée de la semaine"); render();
+  } catch(err){ b.disabled = false; toast("Erreur : " + err.message); }
 });
 
 // Réglages
