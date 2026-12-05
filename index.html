@@ -6,135 +6,131 @@
 <title>Mes projets maison</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calme, pratique, personnel — un carnet de maison, pas un outil de bureau
-   IDEA: trois "parcelles" (jardin, maison, travaux) qu'on voit se remplir
-   PICTURE: la zone de capture + trois anneaux d'avancement, en haut, tout de suite
-   COLOUR and TYPE: vert profond dominant, blanc, ocre et bleu ardoise par projet ; Outfit + Inter
-   LAYOUT: bande verte (capture), anneaux, puis liste filtrable ; une colonne sur mobile */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f6f7f4,#121815);--card:light-dark(#ffffff,#1b231f);--ink:light-dark(#18231d,#e8eee9);
-  --soft:light-dark(#5d6b62,#9fb0a5);--line:light-dark(#e2e7e2,#2b3630);--band:light-dark(#1f3d2c,#0d1f16);
-  --jar:#3d8b57;--des:#c98a1b;--ren:#5b7bb0;--late:#c8442f;--warn:#d98a14;--ok:#3d8b57}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: doux, calme, personnel — un carnet de maison
+   IDEA: trois projets qu'on voit avancer, une capture d'idée toujours à portée
+   PICTURE: la capture rose + trois anneaux d'avancement en haut
+   COLOUR and TYPE: lavande clair, cartes blanches ; jardin vert sauge, désencombrement lavande, réno pêche ; Lora + Inter
+   LAYOUT: une colonne sur mobile ; capture, projets, puis liste Tâches / Idées */
+:root{color-scheme:light;
+  --bg:#F8F7FC;--card:#fff;--ink:#2C2C3E;--soft:#9B96B8;--line:#EAE5F5;
+  --rose:#F7E4EC;--acc:#D9839E;--accD:#B9607D;
+  --jar:#8FC4A0;--des:#9B8ED4;--ren:#F0A882;--late:#D25E5E;
+  --sh:0 2px 16px rgba(100,80,180,.07)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;margin:0;line-height:1.1}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;margin:0;line-height:1.15}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid #8fd1a5;outline-offset:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
-.band{background:var(--band);color:#eef5f0;padding:22px 0 26px}
+header{padding:24px 0 6px}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.top h1{font-size:clamp(26px,5vw,38px);flex:1}
-.sub{color:#b9d3c2;font-size:14px;margin:6px 0 18px}
-.ibtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #3c6a50;background:#28503a;color:#eef5f0;font-weight:500}
+.top h1{font-size:clamp(28px,5vw,40px);flex:1}
+.sub{color:var(--soft);font-size:15px;margin:6px 0 18px}
+.ibtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500;box-shadow:var(--sh)}
 .ibtn svg{width:18px;height:18px}
 .ibtn.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ibtn.spin svg{animation:none}}
-.config{display:none;background:#28503a;border-radius:14px;padding:14px;margin:14px 0 0}
+.config{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 16px;box-shadow:var(--sh)}
 .config.open{display:block}
-.config label{display:block;font-size:14px;margin-bottom:6px;color:#cfe3d6}
+.config label{display:block;font-size:14px;margin-bottom:6px;color:var(--soft)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row input{flex:1 1 240px}
-.config input,.cap input{min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 14px;background:var(--card);color:var(--ink);font-size:16px}
-.cap{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
-.cap h2{font-size:18px;margin-bottom:12px}
-.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:12px}
+input.f{min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 14px;background:#fff;font-size:16px;width:100%}
+.cap{background:var(--rose);border-radius:16px;padding:16px;margin-bottom:24px}
+.cap h2{font-size:20px;margin-bottom:12px}
+.seg{display:inline-flex;background:rgba(255,255,255,.6);border-radius:12px;padding:4px;margin-bottom:12px}
 .seg button{min-height:40px;padding:0 18px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--soft)}
-.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.cap input{width:100%}
+.seg button[aria-pressed=true]{background:#fff;color:var(--accD);box-shadow:var(--sh)}
+.cap .f+.f{margin-top:8px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.chip{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:none;font-weight:500;display:inline-flex;align-items:center;gap:8px}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,#999)}
-.chip[aria-pressed=true]{border-color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#888) 14%,transparent)}
-.go{min-height:48px;width:100%;border:0;border-radius:12px;background:var(--jar);color:#fff;font-weight:600;font-size:17px}
-.go:disabled{opacity:.5}
-.msg{font-size:14px;min-height:20px;margin-top:8px;color:var(--soft)}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.chip i,.dot{width:10px;height:10px;border-radius:50%;background:var(--c,#999);flex:none;display:inline-block}
+.chip[aria-pressed=true]{border-color:var(--c,var(--acc));background:color-mix(in srgb,var(--c,#888) 18%,#fff)}
+.go{min-height:48px;width:100%;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:17px}
+.go:hover{background:var(--accD)}.go:disabled{opacity:.5}
+.msg{font-size:14px;min-height:20px;margin-top:8px;color:#7d6a75}
 .msg.err{color:var(--late)}
-main{padding:26px 0 60px}
-.notice{background:color-mix(in srgb,var(--des) 16%,var(--card));border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:18px}
-.projs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+main{padding:0 0 60px}
+.notice{background:#fff;border:1px dashed var(--des);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:16px;box-shadow:var(--sh)}
+.projs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:30px}
 @media(max-width:760px){.projs{grid-template-columns:minmax(0,1fr)}}
-.pc{background:var(--card);border:2px solid transparent;border-radius:18px;padding:16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;text-align:left;width:100%}
-.pc[aria-pressed=true]{border-color:var(--c)}
-.pc.pause{opacity:.72}
+.pc{padding:16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;text-align:left;width:100%}
+.pc[aria-pressed=true]{outline:2px solid var(--c);outline-offset:-1px}
 .ring{position:relative;width:84px;height:84px}
 .ring svg{width:84px;height:84px;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 20px Outfit,sans-serif}
-.pc h3{font-size:18px;margin-bottom:6px;text-transform:capitalize}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 20px Lora,serif}
+.pc h3{font-size:19px;margin-bottom:6px}
 .bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line);margin-bottom:8px}
 .bar span{display:block;height:100%}
 .cnt{font-size:13px;color:var(--soft);display:flex;gap:4px 12px;flex-wrap:wrap}
 .cnt em{font-style:normal;font-weight:600;color:var(--ink)}
-.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:8px 0 12px;flex-wrap:wrap}
-.sec h2{font-size:24px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.grp{margin-bottom:22px}
-.grp h3{font-size:15px;color:var(--soft);margin-bottom:8px;font-family:Inter,sans-serif;font-weight:600}
-.task{background:var(--card);border-radius:14px;padding:12px 12px 12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-bottom:8px;border-left:5px solid var(--c)}
-.task .t{font-weight:500}
-.task .n{grid-column:1/-1;font-size:14px;color:var(--soft)}
-.task.done .t{text-decoration:line-through;color:var(--soft)}
-.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--soft)}
-.dl{white-space:nowrap;padding:2px 8px;border-radius:99px;background:var(--bg);font-weight:500}
-.dl.late{background:var(--late);color:#fff}.dl.soon{background:var(--warn);color:#fff}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.lhead select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 12px;font-size:16px}
+.grp{margin-bottom:20px}
+.grp h3{font:600 14px Inter,sans-serif;color:var(--soft);margin-bottom:8px}
+.item{padding:12px 12px 12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-bottom:8px}
+.item .t{font-weight:500}
+.item .n{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.item.done{opacity:.55}.item.done .t{text-decoration:line-through}
+.meta{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--soft);margin-top:2px}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.badge{padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c,#9B8ED4) 18%,#fff);color:var(--ink);font-weight:500;white-space:nowrap}
 select.st{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:14px}
 select.st.saving{opacity:.5}
-details summary{cursor:pointer;color:var(--soft);font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+details summary{cursor:pointer;color:var(--soft);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
 .empty{color:var(--soft);font-size:15px;padding:12px 0}
-.idees{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-.idee{background:var(--card);border-radius:14px;padding:12px 14px;border-top:4px solid var(--c)}
-.idee p{margin:0 0 6px}
-.idee small{color:var(--soft)}
 footer{color:var(--soft);font-size:13px;text-align:center;padding:20px 0}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 .toast.on{opacity:1}
 </style>
 </head>
 <body>
-<div class="band">
-  <div class="wrap">
-    <div class="top">
-      <h1>Mes projets maison</h1>
-      <button class="ibtn" id="refresh" aria-label="Actualiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>Actualiser</button>
-      <button class="ibtn" id="cfgBtn" aria-label="Réglages" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-    </div>
-    <p class="sub" id="sub">Chargement…</p>
-
-    <div class="config" id="config">
-      <label for="apiUrl">URL de l'Apps Script déployé (enregistrée sur cet appareil)</label>
-      <div class="row">
-        <input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
-        <button class="ibtn" id="saveUrl">Enregistrer</button>
-      </div>
-    </div>
-
-    <form class="cap" id="cap" autocomplete="off">
-      <h2>Capture rapide</h2>
-      <div class="seg" role="group" aria-label="Type">
-        <button type="button" data-type="tache" aria-pressed="true">Tâche</button>
-        <button type="button" data-type="idee" aria-pressed="false">Idée</button>
-      </div>
-      <input id="texte" maxlength="500" placeholder="Ex : Tailler la haie côté rue" aria-label="Texte">
-      <div class="chips" id="capProj" role="group" aria-label="Projet"></div>
-      <button class="go" id="addBtn" type="submit">Ajouter</button>
-      <div class="msg" id="capMsg" aria-live="polite"></div>
-    </form>
+<header class="wrap">
+  <div class="top">
+    <h1>Mes projets maison</h1>
+    <button class="ibtn" id="refresh" aria-label="Actualiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>Actualiser</button>
+    <button class="ibtn" id="cfgBtn" aria-label="Réglages" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
-</div>
+  <p class="sub" id="sub">Chargement…</p>
+  <div class="config" id="config">
+    <label for="apiUrl">URL de l'Apps Script déployé (enregistrée sur cet appareil)</label>
+    <div class="row">
+      <input class="f" id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+      <button class="ibtn" id="saveUrl">Enregistrer</button>
+    </div>
+  </div>
+</header>
 
 <main class="wrap">
+  <form class="cap" id="cap" autocomplete="off">
+    <h2>Capture rapide</h2>
+    <div class="seg" role="group" aria-label="Type">
+      <button type="button" data-type="tache" aria-pressed="true">Tâche</button>
+      <button type="button" data-type="idee" aria-pressed="false">Idée</button>
+    </div>
+    <input class="f" id="texte" maxlength="500" placeholder="Ex : Tailler la haie" aria-label="Texte">
+    <input class="f" id="sc" maxlength="100" placeholder="Sous-catégorie (facultatif) : ex. SDB, Potager" aria-label="Sous-catégorie" list="scList">
+    <datalist id="scList"></datalist>
+    <div class="chips" id="capProj" role="group" aria-label="Projet"></div>
+    <button class="go" id="addBtn" type="submit">Ajouter</button>
+    <div class="msg" id="capMsg" aria-live="polite"></div>
+  </form>
+
   <div class="notice" id="notice" hidden></div>
   <div class="projs" id="projs"></div>
 
-  <div class="sec"><h2>Tâches</h2><span class="meta" id="maj"></span></div>
-  <div class="filters" id="filters"></div>
-  <div id="tasks"></div>
-
-  <div class="sec" style="margin-top:26px"><h2>Idées</h2></div>
-  <div class="idees" id="idees"></div>
+  <div class="lhead">
+    <div class="seg" role="group" aria-label="Liste" id="tabs" style="margin:0">
+      <button type="button" data-tab="taches" aria-pressed="true">Tâches</button>
+      <button type="button" data-tab="idees" aria-pressed="false">Idées</button>
+    </div>
+    <select id="filtre" aria-label="Filtrer par projet"></select>
+  </div>
+  <div id="liste"></div>
 </main>
 <footer>Données : Google Sheet « Projets perso – Tableau de bord »</footer>
 <div class="toast" id="toast" role="status"></div>
@@ -148,32 +144,26 @@ const PROJ = [
   {nom:"réno maison", court:"Réno", c:"var(--ren)"}
 ];
 const STATUTS = ["à faire","en cours","en pause","terminé"];
-const SCOL = {"à faire":"#9aa79f","en cours":"var(--warn)","en pause":"#c3c9c5","terminé":"var(--ok)"};
+const SCOL = {"à faire":"#D9D4EA","en cours":"#D9839E","en pause":"#EDEAF5","terminé":"#8FC4A0"};
 const DEMO = {ok:true,demo:true,maj:"",taches:[
-  {id:1,ligne:2,tache:"Tailler la haie côté rue",projet:"jardin",statut:"à faire",deadline:"2027-01-10",notes:"Prévoir des sacs à déchets verts"},
-  {id:2,ligne:3,tache:"Planter les bulbes de tulipes",projet:"jardin",statut:"terminé",deadline:"",notes:""},
-  {id:3,ligne:4,tache:"Commander les graines de tomates",projet:"jardin",statut:"à faire",deadline:"2027-02-15",notes:""},
-  {id:4,ligne:5,tache:"Vider et ranger l'abri de jardin",projet:"jardin",statut:"en cours",deadline:"",notes:""},
-  {id:6,ligne:7,tache:"Vider le placard du couloir",projet:"désencombrement maison",statut:"en cours",deadline:"2026-12-20",notes:"3 cartons : garder / donner / jeter"},
-  {id:7,ligne:8,tache:"Trier les vêtements d'été",projet:"désencombrement maison",statut:"terminé",deadline:"",notes:""},
-  {id:8,ligne:9,tache:"Déposer les sacs à la recyclerie",projet:"désencombrement maison",statut:"à faire",deadline:"2026-12-20",notes:""},
-  {id:11,ligne:12,tache:"Choisir la couleur de peinture du salon",projet:"réno maison",statut:"en pause",deadline:"",notes:""},
-  {id:14,ligne:15,tache:"Changer la poignée de la porte du cellier",projet:"réno maison",statut:"terminé",deadline:"",notes:""}],
-  idees:[{id:2,idee:"Règle : un objet qui entre = un objet qui sort",projet:"désencombrement maison",ajoute:"2026-12-05"},
-  {id:1,idee:"Un coin aromatiques près de la cuisine ?",projet:"jardin",ajoute:"2026-12-01"}]};
+  {id:1,ligne:2,tache:"Tailler la haie",projet:"jardin",statut:"à faire",sousCategorie:"",notes:""},
+  {id:3,ligne:4,tache:"Tailler les figuiers",projet:"jardin",statut:"en cours",sousCategorie:"",notes:""},
+  {id:4,ligne:5,tache:"Évacuer les branchages",projet:"jardin",statut:"terminé",sousCategorie:"",notes:""},
+  {id:30,ligne:31,tache:"Vider le placard du couloir",projet:"désencombrement maison",statut:"à faire",sousCategorie:"Couloir",notes:""},
+  {id:16,ligne:17,tache:"Installer interrupteur",projet:"réno maison",statut:"à faire",sousCategorie:"SDB",notes:""},
+  {id:18,ligne:19,tache:"Changer le sol",projet:"réno maison",statut:"à faire",sousCategorie:"SDB",notes:""}],
+  idees:[{id:1,idee:"Un coin aromatiques près de la cuisine ?",projet:"jardin",sousCategorie:"Potager",ajoute:"2026-12-05"}]};
 
-let data = null, filtre = "tous", capType = "tache", capProj = null;
+let data = null, filtre = "tous", tab = "taches", capType = "tache", capProj = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 };
-const pInfo = nom => PROJ.find(p => p.nom === nom) || {nom, court:nom, c:"#888"};
-const todayISO = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
-const daysTo = iso => Math.round((new Date(iso+"T00:00:00") - new Date(todayISO()+"T00:00:00"))/864e5);
+const pInfo = nom => PROJ.find(p => p.nom === nom) || {nom, court:nom, c:"#9B96B8"};
 const frDate = iso => iso ? new Date(iso+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"}) : "";
-let tt; const toast = (m) => { const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),2600); };
+let tt; const toast = m => { const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),2600); };
 
 function apiUrl(){ return store.get(KEY_URL) || ""; }
 function queue(){ try { return JSON.parse(store.get(KEY_Q) || "[]"); } catch(e){ return []; } }
@@ -186,12 +176,14 @@ async function post(body){
 }
 
 async function flushQueue(){
-  let q = queue(); if (!q.length || !apiUrl()) return;
+  const q = queue(); if (!q.length || !apiUrl()) return;
   const rest = [];
   for (const item of q){ try { await post(item); } catch(e){ rest.push(item); } }
   store.set(KEY_Q, JSON.stringify(rest));
   if (q.length > rest.length) toast((q.length-rest.length)+" ajout(s) en attente envoyé(s)");
 }
+
+function note(m){ const n=$("notice"); n.textContent=m; n.hidden=false; }
 
 async function load(){
   const btn = $("refresh"); btn.classList.add("spin");
@@ -213,77 +205,79 @@ async function load(){
   }
   btn.classList.remove("spin");
 }
-function note(m){ const n=$("notice"); n.textContent=m; n.hidden=false; }
 
 function render(){
   const T = data.taches || [], I = data.idees || [];
   const q = queue().length;
   const aFaire = T.filter(t=>t.statut==="à faire").length;
-  $("sub").textContent = aFaire+" tâche"+(aFaire>1?"s":"")+" à faire · "+I.length+" idée"+(I.length>1?"s":"")+(q?" · "+q+" en attente d'envoi":"");
-  $("maj").textContent = data.maj ? "Mis à jour à "+data.maj.slice(11,16) : "";
+  $("sub").textContent = aFaire+" tâche"+(aFaire>1?"s":"")+" à faire · "+I.length+" idée"+(I.length>1?"s":"")+(q?" · "+q+" en attente d'envoi":"")+(data.maj?" · mis à jour à "+data.maj.slice(11,16):"");
+
+  // Suggestions de sous-catégories
+  const scs = [...new Set(T.concat(I).map(x=>x.sousCategorie).filter(Boolean))].sort();
+  $("scList").innerHTML = scs.map(v=>`<option value="${esc(v)}">`).join("");
 
   // Cartes projets
   $("projs").innerHTML = PROJ.map(p=>{
     const L = T.filter(t=>t.projet===p.nom), n = L.length;
     const c = {}; STATUTS.forEach(s=>c[s]=L.filter(t=>t.statut===s).length);
     const pct = n ? Math.round(c["terminé"]/n*100) : 0;
-    const enPause = n && c["en pause"]===n;
     const C = 2*Math.PI*34, off = C*(1-pct/100);
     const bar = n ? ["terminé","en cours","à faire","en pause"].map(s=>`<span style="width:${c[s]/n*100}%;background:${SCOL[s]}"></span>`).join("") : "";
-    return `<button class="pc${enPause?" pause":""}" style="--c:${p.c}" data-p="${esc(p.nom)}" aria-pressed="${filtre===p.nom}">
+    return `<button class="card pc" style="--c:${p.c}" data-p="${esc(p.nom)}" aria-pressed="${filtre===p.nom}">
       <div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="10"/>
       <circle cx="42" cy="42" r="34" fill="none" stroke="${p.c}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><b>${pct}%</b></div>
-      <div><h3>${esc(p.court)}${enPause?" · en pause":""}</h3><div class="bar">${bar}</div>
+      <div><h3>${esc(p.court)}</h3><div class="bar">${bar}</div>
       <div class="cnt"><span><em>${c["à faire"]}</em> à faire</span><span><em>${c["en cours"]}</em> en cours</span><span><em>${c["terminé"]}</em> terminé${c["terminé"]>1?"es":"e"}</span>${c["en pause"]?`<span><em>${c["en pause"]}</em> en pause</span>`:""}</div></div></button>`;
   }).join("");
 
-  // Filtres
-  $("filters").innerHTML = [{nom:"tous",court:"Tous",c:"var(--ink)"}].concat(PROJ).map(p=>
-    `<button class="chip" style="--c:${p.c}" data-f="${esc(p.nom)}" aria-pressed="${filtre===p.nom}">${p.nom!=="tous"?"<i></i>":""}${esc(p.court)}</button>`).join("");
+  // Filtre projet
+  $("filtre").innerHTML = `<option value="tous">Tous les projets</option>`+PROJ.map(p=>`<option value="${esc(p.nom)}"${filtre===p.nom?" selected":""}>${esc(p.court)}</option>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.tab===tab));
 
-  // Tâches groupées : à faire d'abord
-  const vis = T.filter(t=> filtre==="tous" || t.projet===filtre);
-  const tri = (a,b)=> (a.deadline||"9999") < (b.deadline||"9999") ? -1 : (a.deadline||"9999") > (b.deadline||"9999") ? 1 : (Number(a.id)||0)-(Number(b.id)||0);
-  const ligne = t => {
-    const p = pInfo(t.projet); let dl = "";
-    if (t.deadline){ const d = daysTo(t.deadline), cls = t.statut==="terminé" ? "" : d<0 ? "late" : d<=7 ? "soon" : "";
-      dl = `<span class="dl ${cls}">${d<0&&cls?"En retard · ":""}${esc(frDate(t.deadline))}</span>`; }
-    const opts = STATUTS.map(s=>`<option${s===t.statut?" selected":""}>${s}</option>`).join("");
-    return `<div class="task${t.statut==="terminé"?" done":""}" style="--c:${p.c}">
-      <div><div class="t">${esc(t.tache)}</div><div class="meta">${filtre==="tous"?esc(p.court):""} ${dl}</div></div>
-      <select class="st" data-l="${esc(t.ligne)}" aria-label="Statut" ${data.demo?"disabled":""}>${opts}</select>
-      ${t.notes?`<div class="n">${esc(t.notes)}</div>`:""}</div>`;
-  };
-  const groupe = (s, titre) => { const L = vis.filter(t=>t.statut===s).sort(tri); return L.length ? `<div class="grp"><h3>${titre} (${L.length})</h3>${L.map(ligne).join("")}</div>` : ""; };
-  const fini = vis.filter(t=>t.statut==="terminé");
-  let html = groupe("à faire","À faire") + groupe("en cours","En cours") + groupe("en pause","En pause");
-  if (fini.length) html += `<details class="grp"><summary>Terminées (${fini.length})</summary>${fini.sort(tri).map(ligne).join("")}</details>`;
-  $("tasks").innerHTML = html || `<p class="empty">Aucune tâche ici. Ajoute-en une avec la capture rapide.</p>`;
+  const meta = (x) => { const p = pInfo(x.projet);
+    return `<div class="meta"><span><i class="dot" style="--c:${p.c}"></i>${esc(p.court)}</span>${x.sousCategorie?`<span class="badge" style="--c:${p.c}">${esc(x.sousCategorie)}</span>`:""}</div>`; };
 
-  // Idées
-  const iv = I.filter(i=> filtre==="tous" || i.projet===filtre);
-  $("idees").innerHTML = iv.length ? iv.map(i=>{ const p=pInfo(i.projet);
-    return `<div class="idee" style="--c:${p.c}"><p>${esc(i.idee)}</p><small>${esc(p.court)}${i.ajoute?" · "+esc(frDate(i.ajoute)):""}</small></div>`; }).join("")
-    : `<p class="empty">Pas encore d'idée notée ici.</p>`;
+  if (tab === "taches"){
+    const vis = T.filter(t=> filtre==="tous" || t.projet===filtre);
+    const tri = (a,b)=> (a.sousCategorie||"~").localeCompare(b.sousCategorie||"~","fr") || (Number(a.id)||0)-(Number(b.id)||0);
+    const ligne = t => {
+      const p = pInfo(t.projet);
+      const opts = STATUTS.map(s=>`<option${s===t.statut?" selected":""}>${s}</option>`).join("");
+      return `<div class="card item${t.statut==="terminé"?" done":""}" style="--c:${p.c}">
+        <div><div class="t">${esc(t.tache)}</div>${meta(t)}</div>
+        <select class="st" data-l="${esc(t.ligne)}" aria-label="Statut" ${data.demo?"disabled":""}>${opts}</select>
+        ${t.notes?`<div class="n">${esc(t.notes)}</div>`:""}</div>`;
+    };
+    const groupe = (s, titre) => { const L = vis.filter(t=>t.statut===s).sort(tri); return L.length ? `<div class="grp"><h3>${titre} (${L.length})</h3>${L.map(ligne).join("")}</div>` : ""; };
+    const fini = vis.filter(t=>t.statut==="terminé").sort(tri);
+    let html = groupe("à faire","À faire") + groupe("en cours","En cours") + groupe("en pause","En pause");
+    if (fini.length) html += `<details class="grp"><summary>Terminées (${fini.length})</summary>${fini.map(ligne).join("")}</details>`;
+    $("liste").innerHTML = html || `<p class="empty">Aucune tâche ici. Ajoute-en une avec la capture rapide.</p>`;
+  } else {
+    const iv = I.filter(i=> filtre==="tous" || i.projet===filtre);
+    $("liste").innerHTML = iv.length ? iv.map(i=>{ const p=pInfo(i.projet);
+      return `<div class="card item" style="--c:${p.c}"><div><div class="t">${esc(i.idee)}</div>${meta(i)}</div><small class="meta">${esc(frDate(i.ajoute))}</small></div>`; }).join("")
+      : `<p class="empty">Pas encore d'idée notée ici.</p>`;
+  }
 }
 
 // Capture rapide
 function renderCap(){
   $("capProj").innerHTML = PROJ.map(p=>`<button type="button" class="chip" style="--c:${p.c}" data-cp="${esc(p.nom)}" aria-pressed="${capProj===p.nom}"><i></i>${esc(p.court)}</button>`).join("");
-  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.type===capType));
-  $("texte").placeholder = capType==="tache" ? "Ex : Tailler la haie côté rue" : "Ex : Un coin aromatiques près de la cuisine ?";
+  document.querySelectorAll("#cap .seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.type===capType));
+  $("texte").placeholder = capType==="tache" ? "Ex : Tailler la haie" : "Ex : Un coin aromatiques près de la cuisine ?";
   $("addBtn").textContent = capType==="tache" ? "Ajouter la tâche" : "Noter l'idée";
 }
 $("capProj").addEventListener("click", e=>{ const b=e.target.closest("[data-cp]"); if(!b) return; capProj=b.dataset.cp; store.set(KEY_LAST,capProj); renderCap(); });
-document.querySelector(".seg").addEventListener("click", e=>{ const b=e.target.closest("[data-type]"); if(!b) return; capType=b.dataset.type; renderCap(); $("texte").focus(); });
+document.querySelector("#cap .seg").addEventListener("click", e=>{ const b=e.target.closest("[data-type]"); if(!b) return; capType=b.dataset.type; renderCap(); $("texte").focus(); });
 $("cap").addEventListener("submit", async e=>{
   e.preventDefault();
-  const texte = $("texte").value.trim(), msg = $("capMsg");
+  const texte = $("texte").value.trim(), sousCategorie = $("sc").value.trim(), msg = $("capMsg");
   msg.classList.remove("err");
   if (!texte){ msg.textContent="Écris d'abord quelque chose."; msg.classList.add("err"); return; }
   if (!capProj){ msg.textContent="Choisis un projet."; msg.classList.add("err"); return; }
   if (!apiUrl()){ msg.textContent="Colle d'abord l'URL de ton Apps Script dans les réglages."; msg.classList.add("err"); return; }
-  const body = {action:"add", type:capType, texte, projet:capProj};
+  const body = {action:"add", type:capType, texte, sousCategorie, projet:capProj};
   $("addBtn").disabled = true; msg.textContent = "Envoi…";
   try {
     await post(body);
@@ -291,21 +285,19 @@ $("cap").addEventListener("submit", async e=>{
     load();
   } catch(err){
     const q = queue(); q.push(body); store.set(KEY_Q, JSON.stringify(q));
-    $("texte").value = ""; msg.textContent = "Pas de connexion : gardé sur ce téléphone, envoyé au prochain « Actualiser ».";
+    $("texte").value = ""; msg.textContent = "Pas de connexion : gardé sur cet appareil, envoyé au prochain « Actualiser ».";
     if (data) render();
   }
   $("addBtn").disabled = false;
 });
 
-// Filtres + cartes projets
-document.addEventListener("click", e=>{
-  const f = e.target.closest("[data-f],[data-p]"); if (!f) return;
-  const v = f.dataset.f || f.dataset.p;
-  filtre = (f.dataset.p && filtre===v) ? "tous" : v; render();
-});
+// Onglets, filtre, cartes projets
+$("tabs").addEventListener("click", e=>{ const b=e.target.closest("[data-tab]"); if(!b) return; tab=b.dataset.tab; render(); });
+$("filtre").addEventListener("change", e=>{ filtre=e.target.value; render(); });
+$("projs").addEventListener("click", e=>{ const b=e.target.closest("[data-p]"); if(!b) return; filtre = filtre===b.dataset.p ? "tous" : b.dataset.p; render(); $("liste").scrollIntoView({behavior:"smooth",block:"start"}); });
 
 // Changement de statut
-$("tasks").addEventListener("change", async e=>{
+$("liste").addEventListener("change", async e=>{
   const s = e.target.closest("select.st"); if (!s) return;
   const ligne = Number(s.dataset.l), statut = s.value;
   s.classList.add("saving");
