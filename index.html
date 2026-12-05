@@ -69,7 +69,7 @@ main{padding:0 0 60px}
 .cnt{font-size:13px;color:var(--soft);display:flex;gap:4px 12px;flex-wrap:wrap}
 .cnt em{font-style:normal;font-weight:600;color:var(--ink)}
 .lhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.lhead select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 12px;font-size:16px}
+.lhead select{max-width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 12px;font-size:16px}
 .grp{margin-bottom:20px}
 .grp h3{font:600 14px Inter,sans-serif;color:var(--soft);margin-bottom:8px}
 .item{padding:12px 12px 12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-bottom:8px}
@@ -128,7 +128,10 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding:20px 0}
       <button type="button" data-tab="taches" aria-pressed="true">Tâches</button>
       <button type="button" data-tab="idees" aria-pressed="false">Idées</button>
     </div>
-    <select id="filtre" aria-label="Filtrer par projet"></select>
+    <div class="row" style="flex:0 1 auto">
+      <select id="filtre" aria-label="Filtrer par projet"></select>
+      <select id="filtreSc" aria-label="Filtrer par sous-catégorie"></select>
+    </div>
   </div>
   <div id="liste"></div>
 </main>
@@ -154,7 +157,7 @@ const DEMO = {ok:true,demo:true,maj:"",taches:[
   {id:18,ligne:19,tache:"Changer le sol",projet:"réno maison",statut:"à faire",sousCategorie:"SDB",notes:""}],
   idees:[{id:1,idee:"Un coin aromatiques près de la cuisine ?",projet:"jardin",sousCategorie:"Potager",ajoute:"2026-12-05"}]};
 
-let data = null, filtre = "tous", tab = "taches", capType = "tache", capProj = null;
+let data = null, filtre = "tous", filtreSc = "toutes", tab = "taches", capType = "tache", capProj = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const store = {
@@ -232,13 +235,22 @@ function render(){
 
   // Filtre projet
   $("filtre").innerHTML = `<option value="tous">Tous les projets</option>`+PROJ.map(p=>`<option value="${esc(p.nom)}"${filtre===p.nom?" selected":""}>${esc(p.court)}</option>`).join("");
+  // Filtre sous-catégorie : valeurs présentes pour l'onglet et le projet choisis
+  const base = (tab==="taches" ? T : I).filter(x=> filtre==="tous" || x.projet===filtre);
+  const scDispo = [...new Set(base.map(x=>x.sousCategorie).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
+  const sansSc = base.some(x=>!x.sousCategorie);
+  if (filtreSc!=="toutes" && !(filtreSc==="__sans" ? sansSc : scDispo.includes(filtreSc))) filtreSc = "toutes";
+  $("filtreSc").innerHTML = `<option value="toutes">Toutes les sous-catégories</option>`+scDispo.map(v=>`<option value="${esc(v)}"${filtreSc===v?" selected":""}>${esc(v)}</option>`).join("")+(sansSc&&scDispo.length?`<option value="__sans"${filtreSc==="__sans"?" selected":""}>Sans sous-catégorie</option>`:"");
+  $("filtreSc").hidden = !scDispo.length;
+  const okSc = x => filtreSc==="toutes" || (filtreSc==="__sans" ? !x.sousCategorie : x.sousCategorie===filtreSc);
+
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.tab===tab));
 
   const meta = (x) => { const p = pInfo(x.projet);
     return `<div class="meta"><span><i class="dot" style="--c:${p.c}"></i>${esc(p.court)}</span>${x.sousCategorie?`<span class="badge" style="--c:${p.c}">${esc(x.sousCategorie)}</span>`:""}</div>`; };
 
   if (tab === "taches"){
-    const vis = T.filter(t=> filtre==="tous" || t.projet===filtre);
+    const vis = T.filter(t=> (filtre==="tous" || t.projet===filtre) && okSc(t));
     const tri = (a,b)=> (a.sousCategorie||"~").localeCompare(b.sousCategorie||"~","fr") || (Number(a.id)||0)-(Number(b.id)||0);
     const ligne = t => {
       const p = pInfo(t.projet);
@@ -254,7 +266,7 @@ function render(){
     if (fini.length) html += `<details class="grp"><summary>Terminées (${fini.length})</summary>${fini.map(ligne).join("")}</details>`;
     $("liste").innerHTML = html || `<p class="empty">Aucune tâche ici. Ajoute-en une avec la capture rapide.</p>`;
   } else {
-    const iv = I.filter(i=> filtre==="tous" || i.projet===filtre);
+    const iv = I.filter(i=> (filtre==="tous" || i.projet===filtre) && okSc(i));
     $("liste").innerHTML = iv.length ? iv.map(i=>{ const p=pInfo(i.projet);
       return `<div class="card item" style="--c:${p.c}"><div><div class="t">${esc(i.idee)}</div>${meta(i)}</div><small class="meta">${esc(frDate(i.ajoute))}</small></div>`; }).join("")
       : `<p class="empty">Pas encore d'idée notée ici.</p>`;
@@ -294,6 +306,7 @@ $("cap").addEventListener("submit", async e=>{
 // Onglets, filtre, cartes projets
 $("tabs").addEventListener("click", e=>{ const b=e.target.closest("[data-tab]"); if(!b) return; tab=b.dataset.tab; render(); });
 $("filtre").addEventListener("change", e=>{ filtre=e.target.value; render(); });
+$("filtreSc").addEventListener("change", e=>{ filtreSc=e.target.value; render(); });
 $("projs").addEventListener("click", e=>{ const b=e.target.closest("[data-p]"); if(!b) return; filtre = filtre===b.dataset.p ? "tous" : b.dataset.p; render(); $("liste").scrollIntoView({behavior:"smooth",block:"start"}); });
 
 // Changement de statut
